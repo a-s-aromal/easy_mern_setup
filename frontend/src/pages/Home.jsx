@@ -1,11 +1,23 @@
 import { useEffect, useState } from "react";
-import { getAllUsers, updateUser, deleteUser, createUser } from "../services/api";
+import {
+  getAllUsers,
+  updateUser,
+  deleteUser,
+  createUser,
+} from "../services/api";
+import { useNavigate } from "react-router-dom";
 
 export default function Home() {
   const [users, setUsers] = useState([]);
   const [editingUserId, setEditingUserId] = useState(null);
-  const [editedData, setEditedData] = useState({ name: "", email: "", age: "" });
+  const [editedData, setEditedData] = useState({
+    name: "",
+    email: "",
+    age: "",
+  });
   const [newUser, setNewUser] = useState({ name: "", email: "", age: "" });
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchUsers = async () => {
@@ -54,25 +66,36 @@ export default function Home() {
                   <input
                     type="text"
                     value={editedData.name}
-                    onChange={(e) => setEditedData({ ...editedData, name: e.target.value })}
+                    onChange={(e) =>
+                      setEditedData({ ...editedData, name: e.target.value })
+                    }
                     className="px-2 py-1 rounded text-white"
                   />
                   <input
                     type="email"
                     value={editedData.email}
-                    onChange={(e) => setEditedData({ ...editedData, email: e.target.value })}
+                    onChange={(e) =>
+                      setEditedData({ ...editedData, email: e.target.value })
+                    }
                     className="px-2 py-1 rounded text-white"
                   />
                   <input
                     type="number"
                     value={editedData.age}
-                    onChange={(e) => setEditedData({ ...editedData, age: e.target.value })}
+                    onChange={(e) =>
+                      setEditedData({ ...editedData, age: e.target.value })
+                    }
                     className="px-2 py-1 rounded text-white"
                   />
                 </>
               ) : (
                 <>
-                  <p className="w-full">{user.name}</p>
+                  <p
+                    onClick={() => navigate(`/details/${user._id}`)}
+                    className="w-full hover:cursor-pointer hover:underline"
+                  >
+                    {user.name}
+                  </p>
                   <p className="w-full">{user.email}</p>
                   <p className="w-full">{user.age}</p>
                 </>

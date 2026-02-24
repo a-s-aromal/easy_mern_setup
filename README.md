@@ -1,8 +1,8 @@
 
 ```
 preparation
+├─ README.md
 ├─ backend
-│  ├─ .env
 │  ├─ config
 │  │  └─ db.js
 │  ├─ controllers
@@ -15,7 +15,6 @@ preparation
 │  │  └─ userRoutes.js
 │  └─ server.js
 └─ frontend
-   ├─ .env
    ├─ README.md
    ├─ eslint.config.js
    ├─ index.html
@@ -31,6 +30,7 @@ preparation
    │  ├─ index.css
    │  ├─ main.jsx
    │  ├─ pages
+   │  │  ├─ Details.jsx
    │  │  └─ Home.jsx
    │  └─ services
    │     └─ api.js
